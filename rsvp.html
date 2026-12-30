@@ -592,6 +592,7 @@
     <div id="success-wrapper" style="display:none;"></div>
   </main>
 
+  <script src="demo.js"></script>
   <script>
     // 1. CONFIGURACIÓN Y REFERENCIAS
     const FORM_ID = '1FAIpQLScI55PoKtGyNL_bLnmXxTqm7qqP4FgaB-szjos8HyGCq6csSA';
@@ -697,6 +698,12 @@
       updateCountBadge();
     }
 
+    // En modo demo se simula el envío: no llega nada al Google Form
+    function enviarRespuesta(body) {
+      if (window.DEMO) return new Promise(r => setTimeout(r, 900));
+      return fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body });
+    }
+
     // 4. MANEJO DE BOTONES (SI / NO)
     async function handleDecision(choice) {
       if (!token) return alert("Falta el código de invitado.");
@@ -712,7 +719,7 @@
         body.set(ENTRY.token, token);
         body.set(ENTRY.asistentes, 'DECLINÓ INVITACIÓN');
         body.set(ENTRY.email, 'no-asiste@boda.com');
-        fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body });
+        enviarRespuesta(body);
       }
     }
 
@@ -763,7 +770,7 @@
       body.set(ENTRY.cancion, document.getElementById('song').value.trim());
 
       try {
-        await fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body });
+        await enviarRespuesta(body);
         showFinalScreen('YES');
       } catch (err) {
         submitBtn.disabled = false;
@@ -788,7 +795,9 @@
             </div>
             <h3>${isYes ? '¡Vuelo Confirmado!' : 'Te extrañaremos'}</h3>
             <p>${isYes ? 'Tu confirmación ha sido registrada. Te enviamos los detalles y el pase de abordar a tu email.' : 'Qué pena que no puedas acompañarnos en este viaje, pero agradecemos mucho que nos hayas avisado.'}</p>
+            ${window.DEMO ? '<p><small>Es una demo: no se guardó la respuesta ni se envió ningún email.</small></p>' : ''}
             <div class="btns">
+                ${window.DEMO ? '<button class="primary" onclick="location.reload()">Probar otra respuesta</button>' : ''}
                 <button class="btn secondary text-link-elegant" onclick="regresarAlIndex()">
                     <i class="fa-solid fa-arrow-left"></i> Volver a la invitación
                 </button>

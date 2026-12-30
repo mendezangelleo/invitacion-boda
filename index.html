@@ -2320,6 +2320,7 @@
 
   </div>
 
+  <script src="demo.js"></script>
   <script>
 
     // 1. Función de pintado única y robusta
@@ -2391,7 +2392,7 @@
     /* ... (Todo el JavaScript permanece igual) ... */
     /* ===== Cuenta regresiva (17:00) ===== */
     (function () {
-      const weddingDate = new Date("July 24, 2026 17:00:00").getTime();
+      const weddingDate = (window.DEMO ? window.DEMO.fecha : new Date("July 24, 2026 17:00:00")).getTime();
       const pad = n => n < 10 ? '0' + n : n;
       const tick = () => {
         const now = Date.now();
