@@ -37,8 +37,8 @@
         n.data = n.data.replace('2026', fecha.getFullYear()).replace('VIERNES', diaSemana);
       }
     }
-    // "Desde lejos" guarda mensajes reales: fuera de la demo
-    const lejos = contenido.querySelector('a[href="desde-lejos.html"]');
+    // "Desde lejos" guarda mensajes reales: fuera de la demo (Netlify reescribe el href sin .html)
+    const lejos = contenido.querySelector('a[href*="desde-lejos"]');
     if (lejos) lejos.parentElement.remove();
     nota(document.getElementById('btnRSVP'));
   }
